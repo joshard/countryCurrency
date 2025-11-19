@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import Login from './components/Login';
 import CountrySearch from './components/CountrySearch';
 import CountryList from './components/CountryList';
-import CurrencyConverter from './components/currencyConverter';
-import './App.css';
+import CurrencyConverter from './components/CurrencyConverter';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -33,16 +32,27 @@ function App() {
   }
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>Country Currency Explorer</h1>
-        <button onClick={handleLogout} className="logout-btn">Logout</button>
-      </header>
+    <div className="min-vh-100 bg-light">
+      <nav className="navbar navbar-dark bg-primary shadow-sm">
+        <div className="container">
+          <span className="navbar-brand mb-0 h1">🌍 Country Currency Explorer</span>
+          <button 
+            onClick={handleLogout} 
+            className="btn btn-outline-light btn-sm"
+          >
+            Logout
+          </button>
+        </div>
+      </nav>
       
-      <div className="app-content">
-        <CountrySearch token={token} onCountryAdd={addCountry} />
-        <CurrencyConverter usdAmount={usdAmount} onAmountChange={setUsdAmount} />
-        <CountryList countries={countries} usdAmount={usdAmount} />
+      <div className="container py-4">
+        <div className="row">
+          <div className="col-12">
+            <CountrySearch token={token} onCountryAdd={addCountry} />
+            <CurrencyConverter usdAmount={usdAmount} onAmountChange={setUsdAmount} />
+            <CountryList countries={countries} usdAmount={usdAmount} />
+          </div>
+        </div>
       </div>
     </div>
   );
